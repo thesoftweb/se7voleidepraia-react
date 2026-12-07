@@ -116,16 +116,17 @@ export const Step4 = () => {
     }
   };
 
+  // Matrícula = (valor do plano + taxa fixa) por aluno
   const handleEnrollmentValue = () => {
-    const valorPadraoMatricula = import.meta.env.VITE_ENROLL_VALUE;
+    const taxaFixa = Number(import.meta.env.VITE_ENROLL_VALUE) || 0;
+    const valorPlano =
+      parseFloat(state.amount.replace(/[^\d,]/g, "").replace(",", ".")) || 0;
 
-    if (state.isFamilia) {
-      const quantidadeMatriculas = state.familiaStudents.length + 1; // +1 para o aluno padrão
-      const valorTotal = quantidadeMatriculas * valorPadraoMatricula;
-      return formatarValorBRL(valorTotal);
-    } else {
-      return `R$ ${valorPadraoMatricula},00`;
-    }
+    const quantidadeMatriculas = state.isFamilia
+      ? state.familiaStudents.length + 1 // +1 para o aluno padrão
+      : 1;
+
+    return formatarValorBRL((valorPlano + taxaFixa) * quantidadeMatriculas);
   };
 
   function formatarValorBRL(valor: number) {
